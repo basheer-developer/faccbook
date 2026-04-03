@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Clone - Web Version</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <section id="login-view" class="auth-container">
+        <div class="auth-box">
+            <h1 class="fb-logo">facebook</h1>
+            <p class="auth-subtitle">Facebook helps you connect and share with the people in your life.</p>
+            
+            <form onsubmit="handleLogin(event)">
+                <input type="email" placeholder="Email address or phone number" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+            </form>
+
+            <div style="margin-top: 15px;">
+                <a href="#" class="link-btn" onclick="switchView('forgot-view')">Forgotten password?</a>
+            </div>
+            
+            <div class="divider"></div>
+
+            <button class="btn btn-green" onclick="switchView('signup-view')">Create new account</button>
+        </div>
+    </section>
+
+    
+    <section id="signup-view" class="auth-container hidden">
+        <div class="auth-box">
+            <h1 class="fb-logo">facebook</h1>
+            <div class="auth-subtitle">
+                <h2>Sign Up</h2>
+                <p style="font-size: 0.95rem; color: #606770; margin-top: 5px;">It's quick and easy.</p>
+            </div>
+
+            <form onsubmit="handleSignup(event)">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" placeholder="First name" required>
+                    <input type="text" placeholder="Surname" required>
+                </div>
+                <input type="email" placeholder="Mobile number or email address" required>
+                <input type="password" placeholder="New password" required>
+                
+                <div style="text-align: left; font-size: 0.8rem; color: #777; margin-bottom: 10px;">
+                    Date of Birth <br>
+                    <input type="date" style="width: 100%; padding: 8px; margin-top: 5px;">
+                </div>
+
+                <div style="text-align: left; font-size: 0.8rem; color: #777; margin-bottom: 10px;">
+                    Gender <br>
+                    <div style="display: flex; gap: 10px; margin-top: 5px; border: 1px solid #ccc; padding: 5px; border-radius: 6px;">
+                        <label style="flex:1; display: flex; align-items: center; gap: 5px;"><input type="radio" name="gender"> Female</label>
+                        <label style="flex:1; display: flex; align-items: center; gap: 5px;"><input type="radio" name="gender"> Male</label>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.7rem; color: #777; margin-bottom: 15px;">
+
+                </p>
+
+                <div style="display: flex; justify-content: center; gap: 10px;">
+                    <button type="button" class="btn btn-green" onclick="switchView('login-view')" style="background-color: #ccc; color: #333; font-size: 1rem;">Cancel</button>
+                    <button type="submit" class="btn btn-green" style="flex: 1;">Sign Up</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    
+    <section id="forgot-view" class="auth-container hidden">
+        <div class="auth-box">
+            <h1 class="fb-logo" style="font-size: 2rem;">facebook</h1>
+            <div class="auth-subtitle">Find Your Account</div>
+            <p style="margin-bottom: 20px; color: #606770;">Please enter your email address or mobile number to search for your account.</p>
+            
+            <form onsubmit="handleForgot(event)">
+                <input type="email" placeholder="Email address or mobile number" required>
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" class="btn" style="background: #e4e6eb;" onclick="switchView('login-view')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+
+    <section id="dashboard-view" class="hidden">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <div class="fb-logo" style="font-size: 2rem; cursor: pointer;">facebook</div>
+                <div class="search-bar">
+                    <span style="color: #65676b;">🔍</span>
+                    <input type="text" placeholder="Search Facebook">
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="nav-icon active" title="Home">🏠</div>
+                <div class="nav-icon" title="Watch">📺</div>
+                <div class="nav-icon" title="Marketplace">🏪</div>
+                <div class="nav-icon" title="Groups">👥</div>
+                <div class="nav-icon" title="Gaming">🎮</div>
+            </div>
+
+            <div class="header-right">
+                <div class="icon-btn" title="Menu">☰</div>
+                <div class="icon-btn" title="Messenger">💬</div>
+                <div class="icon-btn" title="Notifications">🔔</div>
+                <img src="https://picsum.photos/seed/me/40/40" alt="Profile" class="user-avatar-sm" onclick="switchView('login-view')" title="Click to Logout">
+            </div>
+        </header>
+
+
+        <div class="main-container">
+            
+    
+            <aside class="sidebar-left">
+                <div class="menu-item">
+                    <img src="https://picsum.photos/seed/me/40/40" alt="">
+                    <span>John Doe</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">👥</div>
+                    <span>Friends</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">🕒</div>
+                    <span>Memories</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">💾</div>
+                    <span>Saved</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">👮</div>
+                    <span>Groups</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">🎓</div>
+                    <span>Alumni</span>
+                </div>
+            </aside>
+
+        
+            <main class="feed" id="feed-container">
+                
+        
+                <div class="stories-container">
+                    <div class="story-card story-create" style="background: white;">
+                        <img src="https://picsum.photos/seed/me/150/250" style="height: 75%; object-fit: cover;" alt="">
+                        <div class="story-overlay">
+                            <div style="color: black; margin-top: auto; margin-bottom: 5px;">Create Story</div>
+                        </div>
+                        <div class="create-btn">+</div>
+                    </div>
+                    <div class="story-card">
+                        <img src="https://picsum.photos/seed/story1/150/250" alt="">
+                        <div class="story-overlay">Sarah Ali</div>
+                    </div>
+                    <div class="story-card">
+                        <img src="https://picsum.photos/seed/story2/150/250" alt="">
+                        <div class="story-overlay">Ahmed Raza</div>
+                    </div>
+                    <div class="story-card">
+                        <img src="https://picsum.photos/seed/story3/150/250" alt="">
+                        <div class="story-overlay">Tech World</div>
+                    </div>
+                </div>
+
+        
+                <div class="create-post">
+                    <div class="cp-top">
+                        <img src="https://picsum.photos/seed/me/40/40" class="user-avatar-sm" alt="">
+                        <div class="cp-input" onclick="showToast('Open Post Creator Modal')">What's on your mind, John?</div>
+                    </div>
+                    <div class="divider" style="margin: 5px 0;"></div>
+                    <div class="cp-bottom">
+                        <div class="cp-action">
+                            <span style="color: #f3425f; font-size: 1.2rem;">🎥</span> Live Video
+                        </div>
+                        <div class="cp-action">
+                            <span style="color: #45bd62; font-size: 1.2rem;">🖼️</span> Photo/Video
+                        </div>
+                        <div class="cp-action">
+                            <span style="color: #f7b928; font-size: 1.2rem;">😊</span> Feeling/Activity
+                        </div>
+                    </div>
+                </div>
+
+            
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar-right">
+                <div class="section-title">Sponsored</div>
+                <div class="menu-item">
+                    <img src="https://picsum.photos/seed/ad1/100/100" style="border-radius: 8px; width: 100px; height: 100px;">
+                    <div style="font-size: 0.9rem; line-height: 1.2;">
+                        <span style="font-weight: 600;">Learn Coding Fast</span><br>
+                        <span style="color: #65676b;">codeacademy.com</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="section-title">Contacts</div>
+                <div class="contact-item">
+                    <div class="avatar-wrapper">
+                        <img src="https://picsum.photos/seed/c1/36/36" class="user-avatar-sm" style="width: 36px; height: 36px;">
+                        <div class="online-dot"></div>
+                    </div>
+                    <span>Ali Khan</span>
+                </div>
+                <div class="contact-item">
+                    <div class="avatar-wrapper">
+                        <img src="https://picsum.photos/seed/c2/36/36" class="user-avatar-sm" style="width: 36px; height: 36px;">
+                        <div class="online-dot"></div>
+                    </div>
+                    <span>Mariam S.</span>
+                </div>
+                <div class="contact-item">
+                    <div class="avatar-wrapper">
+                        <img src="https://picsum.photos/seed/c3/36/36" class="user-avatar-sm" style="width: 36px; height: 36px;">
+                        <div class="online-dot"></div>
+                    </div>
+                    <span>Bilal Ahmed</span>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+
+    <div id="toast">Some text some message..</div>
+
+    <script>
+    
+        function switchView(viewId) {
+    
+            document.querySelectorAll('section').forEach(el => el.classList.add('hidden'));
+            // Show requested view
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+    
+        function handleLogin(e) {
+            e.preventDefault();
+        
+            showToast("Logging in...");
+            setTimeout(() => {
+                switchView('dashboard-view');
+                generatePosts(); 
+            }, 800);
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            showToast("Account created successfully!");
+            setTimeout(() => {
+                switchView('login-view');
+            }, 1000);
+        }
+
+        function handleForgot(e) {
+            e.preventDefault();
+            showToast("Reset link sent to your email.");
+            setTimeout(() => {
+                switchView('login-view');
+            }, 1500);
+        }
+
+        
+        const postNames = ["Sarah Ali", "Bilal Tech", "Foodie Pakistan", "Travel Diaries", "Funny Memes", "Daily News", "Style Hub", "Gym Life", "Code Master", "Music Vibes"];
+        
+        function generatePosts() {
+            const container = document.getElementById('feed-container');
+            
+        
+            if(container.children.length > 3) return;
+
+            for(let i=0; i<10; i++) {
+                const name = postNames[i];
+                const seed = `post${i}`;
+                const likes = Math.floor(Math.random() * 500) + 10;
+                
+                const postHTML = `
+                    <div class="post">
+                        <div class="post-header">
+                            <div class="post-author-info">
+                                <img src="https://picsum.photos/seed/${seed}/40/40" class="user-avatar-sm" alt="">
+                                <div>
+                                    <div class="author-name">${name}</div>
+                                    <div class="post-time">2 hrs ago · 🌎</div>
+                                </div>
+                            </div>
+                            <div style="font-weight: bold; color: #65676b; cursor: pointer;">···</div>
+                        </div>
+                        <div class="post-content">
+                            This is post number ${i+1} in the feed. It's a simple demonstration of a clean Facebook clone layout. 
+                            Check out this amazing view! #facebookClone #WebDesign
+                        </div>
+                        <div class="post-image">
+                            <img src="https://picsum.photos/seed/${seed}/580/350" alt="Post Image">
+                        </div>
+                        <div class="post-stats">
+                            <span>👍 ${likes}</span>
+                            <span>${Math.floor(Math.random()*20)} comments · 5 shares</span>
+                        </div>
+                        <div class="divider" style="margin: 0;"></div>
+                        <div class="post-actions">
+                            <div class="action-btn" onclick="toggleLike(this)">👍 Like</div>
+                            <div class="action-btn">💬 Comment</div>
+                            <div class="action-btn">↗️ Share</div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', postHTML);
+            }
+        }
+
+        function toggleLike(btn) {
+            if(btn.style.color === 'rgb(24, 119, 242)') { 
+                btn.style.color = '#65676b';
+                btn.innerHTML = '👍 Like';
+            } else {
+                btn.style.color = '#1877f2';
+                btn.innerHTML = '👍 Liked';
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
